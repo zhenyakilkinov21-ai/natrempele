@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>На тремпеле — 2026 → 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Cpath d='M27 10h10v13h14v9H37v22H27V32H13v-9h14z' fill='%23ffd479'/%3E%3Cpath d='M20 12c0-8 24-8 24 0z' fill='%23e0343c'/%3E%3Crect x='17' y='11' width='30' height='5' rx='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="description" content="Харьковский чат «На тремпеле». 796 человек, ноль адекватных. Новогодний сайт-архив.">
+<meta property="og:title" content="На тремпеле — 2026 → 2027">
+<meta property="og:description" content="Харьковский чат йоуууу. 796 участников.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#05070f;
+  --ink2:#0a1020;
+  --gold:#ffd479;
+  --ice:#9fe6ff;
+  --pine:#57e389;
+  --red:#ff5d5d;
+  --txt:#e8eefc;
+  --dim:#8b9ab8;
+  --line:rgba(255,255,255,.09);
+  --card:rgba(255,255,255,.035);
+  --r:26px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 700px at 50% -12%, #16233f 0%, rgba(22,35,63,0) 62%),
+    radial-gradient(700px 500px at 88% 12%, rgba(87,227,137,.10), transparent 70%),
+    radial-gradient(600px 480px at 8% 34%, rgba(159,230,255,.08), transparent 70%),
+    var(--ink);
+  color:var(--txt);
+  font-family:Manrope, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--gold);color:#08101f}
+h1,h2,h3,.disp{font-family:Unbounded, Manrope, sans-serif;font-weight:800;letter-spacing:-.01em}
+a{color:inherit}
+
+/* ---------- атмосфера ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.55) 100%)}
+.garland{position:fixed;top:0;left:0;right:0;height:86px;z-index:3;pointer-events:none;opacity:.9}
+.bulb{animation:burn 2.6s ease-in-out infinite}
+@keyframes burn{0%,100%{opacity:.25}50%{opacity:1}}
+
+.wrap{position:relative;z-index:4;max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- прожектор сверху ---------- */
+.beam{position:absolute;top:0;left:50%;transform:translateX(-50%);width:820px;height:820px;pointer-events:none;
+  background:conic-gradient(from 180deg at 50% 0%, transparent 40%, rgba(255,212,121,.10) 50%, transparent 60%);
+  filter:blur(30px);z-index:0}
+
+/* ---------- hero ---------- */
+.hero{padding:74px 0 30px;text-align:center;position:relative}
+.orb{position:relative;width:min(300px,62vw);aspect-ratio:1;margin:0 auto 34px;border-radius:50%;
+  filter:drop-shadow(0 18px 44px rgba(255,212,121,.18))}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--gold), var(--pine), var(--ice), var(--gold));
+  animation:spin 14s linear infinite}
+.orb::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(255,212,121,.18);
+  animation:pulse 4s ease-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%{transform:scale(.94);opacity:.7}70%,100%{transform:scale(1.14);opacity:0}}
+.orb-in{position:absolute;inset:6px;border-radius:50%;overflow:hidden;background:#08101f;
+  display:grid;place-items:center;z-index:1}
+.orb-in img{width:100%;height:100%;object-fit:cover;display:block}
+.orb-in svg{width:78%;height:78%}
+
+.year-badge{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+  font-family:Unbounded;font-weight:800;font-size:13px;letter-spacing:.16em;
+  color:#08101f;background:linear-gradient(180deg,#fff,var(--gold));padding:7px 16px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.4) inset;white-space:nowrap}
+
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(255,212,121,.28);background:rgba(255,212,121,.06);
+  padding:9px 18px;border-radius:999px;margin-bottom:26px}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--pine);box-shadow:0 0 12px var(--pine);animation:burn 1.8s infinite}
+
+h1{font-size:clamp(2.5rem,8.6vw,6.4rem);line-height:.94;margin:0 0 18px;letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff 12%, #cfe6ff 46%, var(--gold) 108%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 34px rgba(159,230,255,.16))}
+.tagline{color:var(--dim);font-size:clamp(.95rem,2.4vw,1.15rem);margin:0 auto 34px;max-width:44ch;line-height:1.6}
+.tagline b{color:var(--txt);font-weight:700}
+
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 22px;min-width:128px;
+  backdrop-filter:blur(10px)}
+.stat .v{font-family:Unbounded;font-weight:800;font-size:1.5rem;color:#fff}
+.stat .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+
+.cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+  font-family:Unbounded;font-weight:600;font-size:1rem;letter-spacing:.03em;
+  padding:18px 34px;border-radius:999px;color:#07101e;
+  background:linear-gradient(135deg,#fff 0%, #ffe9b8 45%, var(--gold) 100%);
+  box-shadow:0 16px 44px rgba(255,212,121,.28), 0 0 0 1px rgba(255,255,255,.5) inset;
+  transition:transform .25s cubic-bezier(.2,.9,.2,1), box-shadow .25s}
+.cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 60px rgba(255,212,121,.42)}
+.cta svg{width:22px;height:22px}
+
+/* ---------- countdown ---------- */
+.cd{display:flex;justify-content:center;gap:10px;margin:44px 0 0;flex-wrap:wrap}
+.cd .u{position:relative;min-width:84px;padding:16px 10px;border-radius:20px;
+  background:linear-gradient(180deg, rgba(159,230,255,.10), rgba(159,230,255,.02));
+  border:1px solid rgba(159,230,255,.16)}
+.cd .n{font-family:Unbounded;font-weight:800;font-size:clamp(1.5rem,5vw,2.3rem);color:#fff;
+  font-variant-numeric:tabular-nums;line-height:1}
+.cd .l{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.cd .cap{width:100%;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+
+/* ---------- секции ---------- */
+section{padding:96px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.6rem,4.4vw,2.7rem);margin:0;line-height:1.06}
+.sec-head h2 em{font-style:normal;color:var(--gold)}
+.sec-head p{margin:10px 0 0;color:var(--dim);max-width:52ch;line-height:1.6}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%, var(--line) 80%, transparent)}
+
+/* ---------- стена участников ---------- */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;
+  padding:13px 20px;color:var(--txt);font:inherit;font-size:14px;min-width:230px;outline:none;transition:border-color .2s}
+.search::placeholder{color:#5f6f8c}
+.search:focus{border-color:rgba(255,212,121,.5)}
+.chip{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:999px;
+  padding:11px 16px;font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{color:#08101f;background:var(--gold);border-color:var(--gold)}
+
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.person{display:flex;align-items:center;gap:13px;padding:13px;border-radius:20px;
+  background:var(--card);border:1px solid var(--line);
+  transition:transform .22s cubic-bezier(.2,.9,.2,1), border-color .22s, background .22s;
+  opacity:0;transform:translateY(14px)}
+.person.in{opacity:1;transform:none}
+.person:hover{transform:translateY(-4px);border-color:rgba(255,212,121,.34);background:rgba(255,212,121,.05)}
+.ava{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  font-family:Unbounded;font-weight:800;font-size:14px;color:#08101f;position:relative}
+.ava.online::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;
+  background:var(--pine);border:2px solid #0a1020;box-shadow:0 0 10px var(--pine)}
+.who{min-width:0;flex:1}
+.who .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .st{font-size:11px;color:#5f6f8c;margin-top:2px}
+.tag{font-size:11px;font-weight:700;color:var(--pine);background:rgba(87,227,137,.10);
+  border:1px solid rgba(87,227,137,.22);padding:5px 10px;border-radius:999px;
+  max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.wall-note{margin-top:22px;font-size:12.5px;color:#5f6f8c;text-align:center;letter-spacing:.04em}
+
+/* ---------- карточки историй ---------- */
+.tales{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:900px){.tales{grid-template-columns:1fr}}
+.tale{position:relative;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  padding:28px;display:flex;flex-direction:column;gap:16px}
+.tale.wide{grid-column:1/-1}
+.tale .num{position:absolute;right:20px;top:8px;font-family:Unbounded;font-weight:800;font-size:76px;
+  color:rgba(255,255,255,.045);line-height:1;pointer-events:none}
+.tale h3{margin:0;font-size:1.3rem;line-height:1.25}
+.tale p{margin:0;color:#a8b6d0;font-size:14.5px;line-height:1.65}
+.tale .quote{border-left:2px solid var(--gold);padding-left:14px;color:#d8e4f8;font-style:italic;font-size:14px;line-height:1.6}
+
+/* скрины профилей — как есть, без перерисовки */
+.story-side{display:flex;flex-direction:column;gap:14px}
+.pf-shot{margin:0;display:flex;flex-direction:column;gap:14px;max-width:380px;border-radius:18px;
+  background:#0d1626;border:1px solid rgba(255,255,255,.08);overflow:hidden;
+  box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.pf-shot img{display:block;width:100%;height:auto}
+.pf-shot .pf-link{margin:0 16px 16px;align-self:flex-start}
+.pf-shot.sm figcaption{font-size:11.5px;color:#7d8dab;padding:10px 14px;border-top:1px solid rgba(255,255,255,.06)}
+.pf-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  font-family:Unbounded;font-weight:600;font-size:12.5px;color:#08101f;background:var(--gold);
+  padding:11px 16px;border-radius:999px;transition:transform .2s}
+.pf-link:hover{transform:translateY(-2px)}
+
+/* винлокер */
+.lock-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:start}
+@media(max-width:780px){.lock-wrap{grid-template-columns:1fr}}
+.lock{
+  font-family:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  background:#000;border:1px solid #0a3; border-radius:16px;padding:16px;color:#00ff66;
+  box-shadow:0 0 0 1px rgba(0,255,102,.12), 0 20px 60px rgba(0,255,102,.06), inset 0 0 90px rgba(0,255,102,.05);
+  font-size:11.5px;line-height:1.45;user-select:none;position:relative;overflow:hidden
+}
+.lock::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 1px, transparent 1px 3px);opacity:.5}
+.lock h4{margin:0 0 12px;font-family:Unbounded;font-size:15px;color:#39ff88;text-align:center;
+  text-shadow:0 0 18px rgba(0,255,102,.55);letter-spacing:.02em}
+.lock .grid2{display:grid;grid-template-columns:1fr 92px;gap:8px}
+.lock .box{border:1px solid #0a3;padding:8px}
+.lock .keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}
+.lock .keypad button,.lock .btn{font-family:inherit;font-size:11px;color:#00ff66;background:#001a0d;
+  border:1px solid #0a3;border-radius:4px;padding:7px 4px;cursor:pointer;transition:.12s}
+.lock .keypad button:hover,.lock .btn:hover{background:#00ff66;color:#001a0d}
+.lock .btn{width:100%;padding:9px 6px;margin-top:5px}
+.lock .in{min-height:19px;background:#001a0d;border:1px solid #0a3;margin-top:6px;padding:2px 6px;
+  letter-spacing:.4em;font-size:14px}
+.lock .meta{margin-top:10px;border:1px solid #0a3;padding:8px}
+.lock .meta div{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;padding:1.5px 0}
+.lock .meta div span:first-child{color:#0a6}
+.lock .timer{margin-top:10px;border:1px solid #0a3;padding:10px;text-align:center}
+.lock .timer .t{font-size:34px;line-height:1;font-weight:700;color:#39ff88;letter-spacing:.06em;
+  text-shadow:0 0 22px rgba(0,255,102,.6);font-variant-numeric:tabular-nums}
+.lock .timer small{display:block;color:#0a6;font-size:9.5px;letter-spacing:.18em;margin-bottom:6px}
+.lock .msg{margin-top:8px;font-size:10.5px;color:#ff5d5d;min-height:15px;text-align:center}
+
+/* карвалол */
+.carv{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.bottle{width:112px;height:150px;position:relative;flex:0 0 auto}
+.counter{font-family:Unbounded;font-weight:800;font-size:2.6rem;color:var(--ice);line-height:1}
+.counter-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.btn-ghost{border:1px solid rgba(159,230,255,.3);background:rgba(159,230,255,.07);color:var(--ice);
+  border-radius:999px;padding:12px 20px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(159,230,255,.16);transform:translateY(-2px)}
+.line{font-size:13px;color:#8fa1c0;min-height:20px}
+
+/* пруф-скрины под стеной */
+.proof{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.proof-thumb{display:block;width:104px;height:156px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);background:#0a1020;transition:transform .25s, border-color .25s}
+.proof-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.proof-thumb:hover{border-color:rgba(159,230,255,.4);transform:translateY(-3px)}
+.proof-txt{font-size:12px;color:#5f6f8c;max-width:230px;line-height:1.55}
+.proof-txt b{display:block;color:#9fb0cd;font-family:Unbounded;font-weight:600;font-size:12px;margin-bottom:4px}
+
+/* бегущая строка */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:20px 0;background:rgba(255,255,255,.015)}
+.marquee .track{display:flex;gap:52px;width:max-content;animation:slide 46s linear infinite}
+.marquee span{font-family:Unbounded;font-weight:600;font-size:1rem;color:#7f90ae;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee span::after{content:"✦";color:var(--gold);font-size:.8rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* финал */
+.final{text-align:center;padding:110px 0 130px}
+.final h2{font-size:clamp(1.9rem,6vw,3.6rem);margin:0 0 20px;
+  background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.final p{color:var(--dim);max-width:46ch;margin:0 auto 34px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;text-align:center;color:#4e5d78;font-size:12px;letter-spacing:.06em}
+footer a{color:#8b9ab8;text-decoration:none}
+footer a:hover{color:var(--gold)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .person{opacity:1;transform:none}
+}
+@media(max-width:620px){
+  section{padding:70px 0}
+  .hero{padding:46px 0 20px}
+  .cd .u{min-width:70px}
+  .tale{padding:22px}
+  .cd{gap:7px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<div class="vignette"></div>
+
+<svg class="garland" viewBox="0 0 1200 86" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 14 Q150 62 300 22 T600 26 T900 18 T1200 30" fill="none" stroke="#1b2740" stroke-width="1.5"/>
+  <g fill="#ffd479">
+    <circle class="bulb" cx="60" cy="30" r="3.4"/>
+    <circle class="bulb" cx="150" cy="46" r="3.4" style="animation-delay:.3s;fill:#9fe6ff"/>
+    <circle class="bulb" cx="240" cy="34" r="3.4" style="animation-delay:.6s"/>
+    <circle class="bulb" cx="330" cy="27" r="3.4" style="animation-delay:.9s;fill:#57e389"/>
+    <circle class="bulb" cx="430" cy="30" r="3.4" style="animation-delay:1.2s"/>
+    <circle class="bulb" cx="530" cy="25" r="3.4" style="animation-delay:1.5s;fill:#ff5d5d"/>
+    <circle class="bulb" cx="630" cy="27" r="3.4" style="animation-delay:1.8s"/>
+    <circle class="bulb" cx="730" cy="23" r="3.4" style="animation-delay:.15s;fill:#9fe6ff"/>
+    <circle class="bulb" cx="830" cy="21" r="3.4" style="animation-delay:.45s"/>
+    <circle class="bulb" cx="930" cy="22" r="3.4" style="animation-delay:.75s;fill:#57e389"/>
+    <circle class="bulb" cx="1030" cy="26" r="3.4" style="animation-delay:1.05s"/>
+    <circle class="bulb" cx="1130" cy="29" r="3.4" style="animation-delay:1.35s;fill:#ff5d5d"/>
+  </g>
+</svg>
+
+<div class="beam"></div>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="orb">
+      <div class="orb-in">
+        <img src="assets/avatar.jpg" alt="Аватар чата «На тремпеле»"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg viewBox="0 0 200 200" style="display:none" aria-hidden="true">
+          <defs>
+            <linearGradient id="crossG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfe3ff"/><stop offset="1" stop-color="#7d97bd"/>
+            </linearGradient>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0b1730"/><stop offset="1" stop-color="#16233f"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="100" fill="url(#skyG)"/>
+          <g fill="#20304d" opacity=".9">
+            <rect x="8" y="132" width="20" height="60"/><rect x="34" y="146" width="16" height="46"/>
+            <rect x="56" y="124" width="22" height="68"/><rect x="84" y="150" width="14" height="42"/>
+            <rect x="104" y="130" width="24" height="62"/><rect x="134" y="142" width="18" height="50"/>
+            <rect x="158" y="126" width="24" height="66"/>
+          </g>
+          <g fill="#ffd479" opacity=".8">
+            <rect x="62" y="132" width="3" height="3"/><rect x="70" y="140" width="3" height="3"/>
+            <rect x="110" y="138" width="3" height="3"/><rect x="118" y="150" width="3" height="3"/>
+            <rect x="164" y="134" width="3" height="3"/><rect x="172" y="148" width="3" height="3"/>
+          </g>
+          <path d="M100 44 L112 44 L112 96 L160 96 L160 112 L112 112 L112 168 L88 168 L88 112 L40 112 L40 96 L88 96 L88 44 Z"
+                fill="url(#crossG)" opacity=".96"/>
+          <path d="M100 52 L106 52 L106 104 L154 104 L154 108 L106 108 L106 162 L94 162 L94 108 L46 108 L46 104 L94 104 L94 52 Z"
+                fill="none" stroke="#5f7aa3" opacity=".55"/>
+          <g>
+            <path d="M74 52 C74 30 126 30 126 52 Z" fill="#e0343c"/>
+            <rect x="70" y="49" width="60" height="11" rx="5.5" fill="#fff"/>
+            <circle cx="130" cy="33" r="8" fill="#fff"/>
+          </g>
+          <g fill="#57e389">
+            <ellipse cx="86" cy="120" rx="7" ry="4" transform="rotate(-20 86 120)"/>
+            <ellipse cx="114" cy="132" rx="7" ry="4" transform="rotate(18 114 132)"/>
+            <ellipse cx="98" cy="140" rx="6" ry="3.5" transform="rotate(-8 98 140)"/>
+          </g>
+          <g fill="#ff5d5d"><circle cx="86" cy="120" r="2.6"/><circle cx="114" cy="132" r="2.6"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="kicker"><i></i> Харьковский чат йоуууу</div>
+    <h1>НА ТРЕМПЕЛЕ</h1>
+    <p class="tagline">
+      796 человек, один тремпель и ноль адекватных. Здесь Максон ловит винлокер,
+      Zero размешивает нимесил, а <b>самая крутая нах</b> — у нас milena.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><div class="v" data-count="796">0</div><div class="k">участников</div></div>
+      <div class="stat"><div class="v" data-count="39">0</div><div class="k">на стене</div></div>
+      <div class="stat"><div class="v" data-count="2">0</div><div class="k">винлокера</div></div>
+      <div class="stat"><div class="v" data-count="1">0</div><div class="k">тремпель</div></div>
+    </div>
+
+    <a class="cta" id="tg-cta" href="https://t.me/na_trempele" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5l19-7.3c.9-.3 1.6.2 1.3 1.5z"/></svg>
+      Залетай в чат
+    </a>
+
+    <div class="cd" id="cd">
+      <div class="u"><div class="n" id="cd-d">00</div><div class="l">дней</div></div>
+      <div class="u"><div class="n" id="cd-h">00</div><div class="l">часов</div></div>
+      <div class="u"><div class="n" id="cd-m">00</div><div class="l">минут</div></div>
+      <div class="u"><div class="n" id="cd-s">00</div><div class="l">секунд</div></div>
+      <div class="cap" id="cd-cap">до нового 2027 года</div>
+    </div>
+  </header>
+
+  <div class="rule"></div>
+
+  <!-- ================= СТЕНА ================= -->
+  <section id="wall-sec">
+    <div class="sec-head">
+      <div>
+        <h2>Кто вообще <em>на тремпеле</em></h2>
+        <p>Полный состав по скринам: ник, подпись в профиле и звание, которое человек сам себе выдал. Ищи себя.</p>
+      </div>
+      <div class="tools">
+        <input class="search" id="q" type="search" placeholder="найти себя…" autocomplete="off">
+        <button class="chip on" data-f="all">все</button>
+        <button class="chip" data-f="online">онлайн</button>
+        <button class="chip" data-f="bot">боты</button>
+      </div>
+    </div>
+    <div class="wall" id="wall"></div>
+    <div class="wall-note">часть ников без подписи — потому что человек вышел из чата до переписи</div>
+    <div class="proof">
+      <a class="proof-thumb" href="assets/members-1.png" target="_blank" rel="noopener"><img src="assets/members-1.png" alt="Скрин списка участников, часть 1"></a>
+      <a class="proof-thumb" href="assets/members-2.png" target="_blank" rel="noopener"><img src="assets/members-2.png" alt="Скрин списка участников, часть 2"></a>
+      <div class="proof-txt"><b>скрины-первоисточники</b>список, с которого собрана стена. клик — открыть целиком</div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <!-- ================= ИСТОРИИ ================= -->
+  <section id="tales">
+    <div class="sec-head">
+      <div>
+        <h2>Хроники <em>2026</em></h2>
+        <p>Три события, которые чат будет вспоминать вместо тостов.</p>
+      </div>
+    </div>
+
+    <div class="tales">
+
+      <!-- 01 винлокер -->
+      <article class="tale wide">
+        <div class="num">01</div>
+        <h3>Максон хотел активировать Windows</h3>
+        <p>
+          Активатор оказался не активатором. Через восемь секунд рабочий стол стал чёрным,
+          через двенадцать — зелёным. Слева отсчёт, справа «Удалить Windows», посередине
+          надпись, которую Максон запомнит до пенсии. Вводить пароль он начал с «12345».
+        </p>
+        <div class="lock-wrap">
+          <div class="lock" id="lock">
+            <h4>Windows заблокирован!</h4>
+            <div class="grid2">
+              <div class="box">
+                <div style="color:#0a6;font-size:10px">Номерный код:</div>
+                <div class="in" id="pin"></div>
+                <div class="keypad" id="keypad"></div>
+                <button class="btn" id="clr">Очистить</button>
+              </div>
+              <div>
+                <button class="btn" id="unlock">Разблокировать</button>
+                <button class="btn" id="del">Удалить Windows</button>
+              </div>
+            </div>
+            <div class="msg" id="lock-msg"></div>
+            <div class="meta">
+              <div><span>Текущая дата</span><span id="lk-date">17.12.2026</span></div>
+              <div><span>Системное время</span><span id="lk-time">14:48:18</span></div>
+              <div><span>Попыток ввода пароля</span><span id="lk-left">10</span></div>
+              <div><span>Имя компьютера</span><span>DESKTOP-DK1NQPB</span></div>
+              <div><span>Операционная система</span><span>Windows 7</span></div>
+              <div><span>Система работает</span><span id="lk-up">17:10:45</span></div>
+            </div>
+            <div class="timer">
+              <small>До разблокировки осталось</small>
+              <div class="t" id="lk-timer">09:11:41</div>
+            </div>
+          </div>
+
+          <div class="story-side">
+            <div class="quote">«Я думал, это официальный активатор. У него же был щит UAC.»</div>
+            <figure class="pf-shot sm">
+              <img src="assets/winlocker.jpg" alt="Экран винлокера в звонке">
+              <figcaption>кадр из звонка: бородатый зелёный экран вживую</figcaption>
+            </figure>
+            <figure class="pf-shot">
+              <img src="assets/maxon.png" alt="Профиль Максона в Telegram">
+              <a class="pf-link" href="https://t.me/devil87279" target="_blank" rel="noopener">написать Максону →</a>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 нимесил -->
+      <article class="tale">
+        <div class="num">02</div>
+        <h3>Zero и нимесил</h3>
+        <p>
+          Zero умеет пиздеть про нимесил так, будто это не порошок от температуры
+          за шестьдесят гривен, а личный философский проект. Довел троих.
+          Инструкцию не прочитал ни один из них.
+        </p>
+        <div class="carv">
+          <svg class="bottle" viewBox="0 0 120 160" aria-hidden="true">
+            <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#eaf7ff" stop-opacity=".92"/>
+              <stop offset=".55" stop-color="#bfe6ff" stop-opacity=".72"/>
+              <stop offset="1" stop-color="#7fb8e0" stop-opacity=".55"/>
+            </linearGradient></defs>
+            <path d="M30 20 h60 v124 a6 6 0 0 1 -6 6 h-48 a6 6 0 0 1 -6 -6 z" fill="url(#gl)"/>
+            <path d="M30 20 h60" stroke="#0d1c33" stroke-opacity=".22" stroke-dasharray="3 3"/>
+            <path d="M30 145 h60" stroke="#0d1c33" stroke-opacity=".22" stroke-dasharray="3 3"/>
+            <rect x="36" y="46" width="48" height="64" rx="3" fill="#0d1c33" fill-opacity=".92"/>
+            <text x="60" y="64" text-anchor="middle" font-family="Unbounded" font-size="7.5" fill="#9fe6ff">НИМЕСИЛ</text>
+            <text x="60" y="78" text-anchor="middle" font-family="Manrope" font-size="6" fill="#6f86a8">100 мг</text>
+            <text x="60" y="91" text-anchor="middle" font-family="Manrope" font-size="5.5" fill="#6f86a8">гранулы</text>
+            <text x="60" y="103" text-anchor="middle" font-family="Manrope" font-size="5" fill="#4e6a8c">20 саше</text>
+            <g fill="#fff" opacity=".45">
+              <circle cx="42" cy="34" r="2.6"/><circle cx="78" cy="38" r="2"/><circle cx="60" cy="128" r="2.2"/>
+            </g>
+          </svg>
+          <div>
+            <div class="counter" id="carv-n">0</div>
+            <div class="counter-label">саше за сессию</div>
+          </div>
+          <button class="btn-ghost" id="carv-btn">размешать</button>
+        </div>
+        <div class="line" id="carv-line">пока ноль. Zero бы сказал: «сначала размешай».</div>
+
+        <figure class="pf-shot">
+          <img src="assets/zero.png" alt="Профиль Zero в Telegram">
+          <a class="pf-link" href="https://t.me/NooMeta" target="_blank" rel="noopener">написать Zero →</a>
+        </figure>
+      </article>
+
+      <!-- 03 титулы -->
+      <article class="tale">
+        <div class="num">03</div>
+        <h3>Перепись званий</h3>
+        <p>Каждый сам подписал себя в профиле. Чат только утвердил.</p>
+        <div style="display:grid;gap:10px">
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,212,121,.06);border:1px solid rgba(255,212,121,.16)">
+            <span style="font-size:13px;color:#b9c8e2">самая крутая нах</span><span style="font-family:Unbounded;font-weight:600;font-size:13px;color:var(--gold)">milena</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)">
+            <span style="font-size:13px;color:#b9c8e2">милфа</span><span style="font-family:Unbounded;font-weight:600;font-size:13px">Кебабовна</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)">
+            <span style="font-size:13px;color:#b9c8e2">главный алкаш</span><span style="font-family:Unbounded;font-weight:600;font-size:13px">IT</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)">
+            <span style="font-size:13px;color:#b9c8e2">мафия</span><span style="font-family:Unbounded;font-weight:600;font-size:13px">True Mafia</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)">
+            <span style="font-size:13px;color:#b9c8e2">лукашенко</span><span style="font-family:Unbounded;font-weight:600;font-size:13px">Iris</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)">
+            <span style="font-size:13px;color:#b9c8e2">въебать с дрона</span><span style="font-family:Unbounded;font-weight:600;font-size:13px">Саша</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>самая крутая нах</span><span>я пуцык</span><span>конь аквалангист</span>
+    <span>въебать с дрона</span><span>Ебу платно</span><span>Windows удалён</span>
+    <span>момо аквалангист</span><span>хихитлер</span><span>нимесил 100 мг</span>
+    <span>самая крутая нах</span><span>я пуцык</span><span>конь аквалангист</span>
+    <span>въебать с дрона</span><span>Ебу платно</span><span>Windows удалён</span>
+    <span>момо аквалангист</span><span>хихитлер</span><span>нимесил 100 мг</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="final">
+    <h2>2026 был плотным.<br>2027 будет хуже.</h2>
+    <p>Но тремпель держит. 796 человек, один чат, ссылка ниже — заходи, если ещё не внутри.</p>
+    <a class="cta tg-link" href="https://t.me/na_trempele" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5l19-7.3c.9-.3 1.6.2 1.3 1.5z"/></svg>
+      @na_trempele
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    «На тремпеле» · Харьковский чат йоуууу · 796 участников<br><br>
+    <a href="https://t.me/na_trempele" target="_blank" rel="noopener">t.me/na_trempele</a> ·
+    <a href="https://t.me/devil87279" target="_blank" rel="noopener">@devil87279</a> ·
+    <a href="https://t.me/NooMeta" target="_blank" rel="noopener">@NooMeta</a>
+  </div>
+</footer>
+
+<script>
+/* ============ данные стены ============ */
+const PEOPLE = [
+  {n:'Котен', r:'любовница', s:'last seen recently'},
+  {n:'.', r:'мальчик', s:'last seen recently'},
+  {n:'RAWker (angel) #FBFF', r:'Тайлер Дерден', s:'last seen recently'},
+  {n:'морген', r:'моргенштерн', s:'last seen recently'},
+  {n:'🇺🇸', r:'париХмахер', s:'last seen recently'},
+  {n:'neki_TT 🏳️', r:'суетолог', s:'last seen recently'},
+  {n:'-', r:'Ceo NetNaëba', s:'last seen recently'},
+  {n:'Саша', r:'въебать с дрона', s:'last seen recently'},
+  {n:'Кебабовна', r:'милфа', s:'last seen recently'},
+  {n:'Бигмаковна', r:'Свитч', s:'online', on:true},
+  {n:'米沙', r:'Ебу платно', s:'last seen recently'},
+  {n:'cloudi', r:'Андэрвотер', s:'last seen recently'},
+  {n:'Zero', r:'Довел троих', s:'last seen recently'},
+  {n:'#перкосет', r:'Гаттофф', s:'last seen recently'},
+  {n:'wf', r:'хихитлер', s:'last seen recently'},
+  {n:'avvrami.07', r:'сафия крутая', s:'last seen recently'},
+  {n:'#anluck 🍪', r:'#ОПГ КУНИ', s:'last seen recently'},
+  {n:'lonelyløl', r:'котёнок', s:'last seen recently'},
+  {n:'меф#187', r:'мефедронька', s:'last seen recently'},
+  {n:'илюша', r:'бездарь', s:'last seen recently'},
+  {n:'† Голубь †', r:'голубочек', s:'last seen recently'},
+  {n:'BFG', r:'собутыльник миши', s:'access to messages'},
+  {n:'Влас Ёитосэг', r:'Момо аквалангист', s:'last seen recently'},
+  {n:'†', r:'господин', s:'last seen recently'},
+  {n:'Алах долбоебович', r:'Твинк физмоз ало', s:'last seen recently'},
+  {n:'maloli#s6x', r:'малоли', s:'last seen recently'},
+  {n:'Музыка · Скачать видео · Поис…', r:'Ти писон', s:'access to messages'},
+  {n:'Дмитро Сергеев', r:'Западенець', s:'last seen recently'},
+  {n:'🩸✂', r:'Госпожа', s:'last seen recently'},
+  {n:'milena 🌸', r:'самая крутая нах', s:'last seen recently'},
+  {n:'IT', r:'главный алкаш', s:'last seen recently'},
+  {n:'молчаливый оранж', r:'мото посан, босс', s:'last seen recently'},
+  {n:'Bloody Revenge', r:'мажорчик', s:'last seen recently'},
+  {n:'#мелкая', r:'Медведь', s:'last seen recently'},
+  {n:'d', r:'ВетіноMeshalka', s:'last seen recently'},
+  {n:'SaluteSpeech Bot', r:'Алкаш', s:'access to messages'},
+  {n:'True Mafia', r:'Мафия', s:'access to messages'},
+  {n:'Iris | Чат-менеджер', r:'Лукашенко', s:'access to messages'},
+  {n:'baini', r:'конь аквалангист', s:'last seen recently'}
+];
+
+/* ============ стена ============ */
+const wall = document.getElementById('wall');
+const q = document.getElementById('q');
+let filter = 'all';
+
+function hue(str){
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 360;
+  return h;
+}
+function initials(name){
+  const clean = name.replace(/[^\p{L}\p{N}]/gu, ' ').trim();
+  if (!clean) return '·';
+  const parts = clean.split(/\s+/);
+  return (parts.length > 1 ? parts[0][0] + parts[1][0] : clean.slice(0, 2)).toUpperCase();
+}
+function render(){
+  const term = q.value.trim().toLowerCase();
+  wall.innerHTML = '';
+  let shown = 0;
+  PEOPLE.forEach((p, i) => {
+    const matchText = !term || p.n.toLowerCase().includes(term) || p.r.toLowerCase().includes(term);
+    const matchFilter = filter === 'all' || (filter === 'online' && p.on) || (filter === 'bot' && p.s.includes('access'));
+    if (!matchText || !matchFilter) return;
+    shown++;
+    const h = hue(p.n);
+    const el = document.createElement('div');
+    el.className = 'person';
+    el.style.transitionDelay = Math.min(i * 18, 400) + 'ms';
+    el.innerHTML =
+      `<div class="ava${p.on ? ' online' : ''}" style="background:linear-gradient(140deg,hsl(${h} 82% 72%),hsl(${(h + 46) % 360} 74% 56%))">${initials(p.n)}</div>
+       <div class="who"><div class="nm">${p.n}</div><div class="st">${p.s}</div></div>
+       <div class="tag">${p.r}</div>`;
+    wall.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('in'));
+  });
+  if (!shown) wall.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#5f6f8c;padding:40px 0">такого на тремпеле нет. попробуй ещё.</div>';
+}
+q.addEventListener('input', render);
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  c.classList.add('on');
+  filter = c.dataset.f;
+  render();
+}));
+render();
+
+/* ============ счётчики ============ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.count;
+    const t0 = performance.now();
+    const step = now => {
+      const k = Math.min((now - t0) / 900, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    io.unobserve(el);
+  });
+}, { threshold: .5 });
+document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+
+/* ============ отсчёт до НГ ============ */
+const NY = new Date('2027-01-01T00:00:00+02:00').getTime();
+const cd = { d: document.getElementById('cd-d'), h: document.getElementById('cd-h'), m: document.getElementById('cd-m'), s: document.getElementById('cd-s') };
+const cap = document.getElementById('cd-cap');
+function tickNY(){
+  let diff = NY - Date.now();
+  if (diff <= 0) { cap.textContent = 'с новым годом, тремпель 🎄'; diff = 0; }
+  const sec = Math.floor(diff / 1000);
+  cd.d.textContent = String(Math.floor(sec / 86400)).padStart(2, '0');
+  cd.h.textContent = String(Math.floor(sec % 86400 / 3600)).padStart(2, '0');
+  cd.m.textContent = String(Math.floor(sec % 3600 / 60)).padStart(2, '0');
+  cd.s.textContent = String(sec % 60).padStart(2, '0');
+}
+tickNY(); setInterval(tickNY, 1000);
+
+/* ============ винлокер ============ */
+const pinEl = document.getElementById('pin');
+const msgEl = document.getElementById('lock-msg');
+const leftEl = document.getElementById('lk-left');
+const keypad = document.getElementById('keypad');
+let pin = '', left = 10, dead = false;
+
+for (let i = 1; i <= 9; i++) keypad.appendChild(mkKey(String(i)));
+keypad.appendChild(mkKey('0'));
+function mkKey(label){
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.onclick = () => { if (dead) return; pin = (pin + label).slice(0, 8); pinEl.textContent = '•'.repeat(pin.length); msgEl.textContent = ''; };
+  return b;
+}
+document.getElementById('clr').onclick = () => { pin = ''; pinEl.textContent = ''; };
+
+document.getElementById('unlock').onclick = () => {
+  if (dead) return;
+  if (!pin) { msgEl.textContent = 'введите номерный код'; return; }
+  left--;
+  leftEl.textContent = left;
+  if (left <= 0) {
+    dead = true;
+    msgEl.textContent = 'попытки кончились. Windows удалён.';
+    pinEl.textContent = '';
+    return;
+  }
+  msgEl.textContent = `неверный код. осталось попыток: ${left}`;
+  pin = ''; pinEl.textContent = '';
+};
+
+document.getElementById('del').onclick = () => {
+  dead = true;
+  msgEl.textContent = 'Windows удалён. ставим Linux… шутка. перезагрузись.';
+  pinEl.textContent = '';
+};
+
+let lockSec = 9 * 3600 + 11 * 60 + 41;
+setInterval(() => {
+  if (!dead) lockSec = Math.max(0, lockSec - 1);
+  const h = String(Math.floor(lockSec / 3600)).padStart(2, '0');
+  const m = String(Math.floor(lockSec % 3600 / 60)).padStart(2, '0');
+  const s = String(lockSec % 60).padStart(2, '0');
+  document.getElementById('lk-timer').textContent = `${h}:${m}:${s}`;
+}, 1000);
+
+let upSec = 17 * 3600 + 10 * 60 + 45;
+setInterval(() => {
+  upSec++;
+  const h = String(Math.floor(upSec / 3600)).padStart(2, '0');
+  const m = String(Math.floor(upSec % 3600 / 60)).padStart(2, '0');
+  const s = String(upSec % 60).padStart(2, '0');
+  document.getElementById('lk-up').textContent = `${h}:${m}:${s}`;
+}, 1000);
+
+function clock(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  document.getElementById('lk-time').textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  document.getElementById('lk-date').textContent = `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+}
+clock(); setInterval(clock, 1000);
+
+/* ============ карвалол ============ */
+let drops = 0;
+const dropEl = document.getElementById('carv-n');
+const dropLine = document.getElementById('carv-line');
+const PHRASES = [
+  [1,  'первое саше. Zero одобряет.'],
+  [3,  'три. температура официально не твоя проблема.'],
+  [6,  'шесть. земляничный вкус только на упаковке.'],
+  [10, 'десять. Zero говорит: «норм, я по два за раз».'],
+  [17, 'семнадцать. ты пиздишь про нимесил уже не хуже Zero.'],
+  [25, 'двадцать пять. довел двоих из трёх.'],
+  [40, 'сорок. чат перестал тебя понимать.'],
+  [60, 'шестьдесят. довел троих. как Zero.'],
+  [99, 'больше, чем Zero за всю переписку. тремпель гордится.']
+];
+document.getElementById('carv-btn').onclick = () => {
+  drops++;
+  dropEl.textContent = drops;
+  // «анимация» капли
+  dropEl.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}], {duration:260, easing:'ease-out'});
+  for (let i = PHRASES.length - 1; i >= 0; i--) {
+    if (drops >= PHRASES[i][0]) { dropLine.textContent = PHRASES[i][1]; break; }
+  }
+};
+
+/* ============ снег ============ */
+const cv = document.getElementById('snow');
+const ctx = cv.getContext('2d');
+let flakes = [], W = 0, H = 0;
+function resize(){
+  W = cv.width = innerWidth * devicePixelRatio;
+  H = cv.height = innerHeight * devicePixelRatio;
+  const count = Math.min(190, Math.round(innerWidth * .16));
+  flakes = Array.from({length: count}, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: (Math.random() * 1.9 + .6) * devicePixelRatio,
+    vy: (Math.random() * .5 + .25) * devicePixelRatio,
+    vx: (Math.random() - .5) * .35 * devicePixelRatio,
+    a: Math.random() * .5 + .25,
+    ph: Math.random() * Math.PI * 2
+  }));
+}
+addEventListener('resize', resize);
+resize();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function snow(){
+  ctx.clearRect(0, 0, W, H);
+  for (const f of flakes){
+    f.ph += .012;
+    f.x += f.vx + Math.sin(f.ph) * .4 * devicePixelRatio;
+    f.y += f.vy;
+    if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+    if (f.x > W + 6) f.x = -6;
+    if (f.x < -6) f.x = W + 6;
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(220,238,255,${f.a})`;
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(snow);
+}
+if (!reduce) snow(); else { ctx.fillStyle = 'rgba(0,0,0,0)'; }
+
+/* ============ ссылка на чат ============ */
+/* одна точка правки: поменяй на реальную инвайт-ссылку, если она не t.me/na_trempele */
+const TG_INVITE = 'https://t.me/na_trempele';
+document.querySelectorAll('.tg-link').forEach(a => a.href = TG_INVITE);
+document.getElementById('tg-cta').href = TG_INVITE;
+</script>
+</body>
+</html>
